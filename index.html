@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RippleMap AI | Civic Intelligence</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body class="dashboard-page">
+  <header class="topbar">
+    <a class="brand" href="index.html">🌍 RippleMap AI</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Dashboard</a>
+      <a href="report.html">Report Issue</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container dashboard-shell">
+    <section class="welcome" aria-labelledby="dashboardHeading">
+      <div class="dashboard-welcome-copy">
+        <p class="eyebrow">CIVIC PROBLEM INTELLIGENCE</p>
+        <h1 id="dashboardHeading">Fix the problem. Prevent its return.</h1>
+        <p>Track recurring public issues, discover hotspots and identify areas that need attention.</p>
+      </div>
+      <a class="primary-button" href="report.html">+ Report a Public Issue</a>
+    </section>
+
+    <section class="stats" aria-label="Overview of civic issues">
+      <article class="stat-card stat-card--total">
+        <span>Total Issues</span>
+        <strong id="totalIssues">0</strong>
+      </article>
+      <article class="stat-card stat-card--recurring">
+        <span>Recurring Issues</span>
+        <strong id="recurringIssues">0</strong>
+      </article>
+      <article class="stat-card stat-card--investigating">
+        <span>Under Investigation</span>
+        <strong id="investigatingIssues">0</strong>
+      </article>
+      <article class="stat-card stat-card--resolved">
+        <span>Resolved</span>
+        <strong id="resolvedIssues">0</strong>
+      </article>
+    </section>
+
+    <section class="content-grid" aria-label="Map and recurring issues">
+      <article class="panel dashboard-map-panel" aria-labelledby="mapHeading">
+        <header class="dashboard-panel-heading">
+          <h2 id="mapHeading">Issue Hotspots</h2>
+          <p>Explore reported issues and areas with concentrated reports.</p>
+        </header>
+
+        <div id="map" aria-label="Interactive map of reported civic issues"></div>
+
+        <div class="dashboard-map-legend" aria-label="Map legend">
+          <span><i class="legend-dot legend-reported" aria-hidden="true"></i>Reported</span>
+          <span><i class="legend-dot legend-investigating" aria-hidden="true"></i>Under investigation</span>
+          <span><i class="legend-dot legend-resolved" aria-hidden="true"></i>Resolved</span>
+          <span><i class="legend-dot legend-recurring" aria-hidden="true"></i>Potential recurrence</span>
+          <span><i class="legend-dot legend-hotspot" aria-hidden="true"></i>Hotspot area</span>
+        </div>
+
+        <details class="map-guide">
+          <summary>How to use the map</summary>
+          <ul>
+            <li id="selectedLocation">Select a marker to explore a reported civic issue.</li>
+            <li>Select a shaded hotspot area to see its report concentration.</li>
+            <li>Review the hotspot summary for areas needing further attention.</li>
+          </ul>
+        </details>
+        <p class="map-guide-note">Hotspots indicate concentrations of reports, not confirmed emergencies.</p>
+
+        <section class="hotspot-summary" aria-labelledby="hotspotHeading">
+          <h3 id="hotspotHeading">Hotspot Summary</h3>
+          <div class="hotspot-total-card">
+            <span>Total Detected Hotspots</span>
+            <strong id="totalHotspots">0</strong>
+          </div>
+          <div id="hotspotSummaryList">
+            <p class="empty-state">Checking for hotspots...</p>
+          </div>
+        </section>
+      </article>
+
+      <article class="panel dashboard-recurring-panel" aria-labelledby="recurringHeading">
+        <header class="dashboard-panel-heading">
+          <h2 id="recurringHeading">Recurring Issues</h2>
+          <p>Locations that may need a closer inspection.</p>
+        </header>
+        <div id="recurringList" tabindex="0" aria-label="Recurring issue details">
+          <p class="empty-state">Checking for recurring issues...</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="saved-reports-section" aria-labelledby="recentReportsHeading">
+      <div class="dashboard-reports-heading">
+        <header class="dashboard-panel-heading">
+          <h2 id="recentReportsHeading">Recent Reports</h2>
+          <p>Find and track civic issues submitted through RippleMap AI.</p>
+        </header>
+        <div class="dashboard-refresh-controls">
+          <button type="button" id="refreshDashboard">↻ Refresh Dashboard</button>
+          <span id="dashboardLastUpdated" aria-live="polite">Dashboard not refreshed yet</span>
+        </div>
+      </div>
+
+      <div class="report-filters">
+        <input type="search" id="reportSearch"
+          placeholder="Search category or description..."
+          aria-label="Search reports">
+        <select id="reportStatusFilter" aria-label="Filter by status">
+          <option value="all">All statuses</option>
+          <option value="Reported">Reported</option>
+          <option value="Under Investigation">Under Investigation</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+        <select id="reportCategoryFilter" aria-label="Filter by category">
+          <option value="all">All categories</option>
+        </select>
+        <select id="reportSortOrder" aria-label="Sort reports">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="recurring">Recurring issues first</option>
+        </select>
+        <button type="button" id="clearReportFilters">Clear filters</button>
+      </div>
+
+      <p id="reportResultCount" aria-live="polite"></p>
+      <div id="savedReports" class="saved-reports-grid">
+        <p class="empty-state">Loading reports...</p>
+      </div>
+
+      <div id="reportPagination" class="dashboard-refresh-controls"
+        role="group" aria-label="Report pages" hidden style="display: none;">
+        <button type="button" id="previousReportPage" aria-controls="savedReports" disabled>Previous</button>
+        <span id="reportPageStatus">Page 1 of 1</span>
+        <button type="button" id="nextReportPage" aria-controls="savedReports" disabled>Next</button>
+      </div>
+    </section>
+
+    <footer>RippleMap AI · A civic intelligence prototype</footer>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/recurrence.js"></script>
+  <script src="js/hotspots.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/hotspot-panel.js"></script>
+</body>
+</html>

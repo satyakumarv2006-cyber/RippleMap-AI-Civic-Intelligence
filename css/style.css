@@ -1,0 +1,2123 @@
+
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #172b36;
+  background: #f4f7f6;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 6%;
+  background: #ffffff;
+  border-bottom: 1px solid #e0e8e5;
+}
+
+.brand {
+  font-size: 21px;
+  font-weight: 800;
+  color: #126b57;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+nav a {
+  color: #425761;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.welcome {
+  padding: 36px;
+  color: white;
+  background: linear-gradient(120deg, #105c4d, #168b70);
+  border-radius: 20px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+h1 {
+  margin: 12px 0;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.12;
+}
+
+.welcome > p:not(.eyebrow) {
+  max-width: 550px;
+  line-height: 1.7;
+  color: #e0f4ec;
+}
+
+.primary-button {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 12px 18px;
+  background: white;
+  color: #105c4d;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.stat-card, .panel {
+  padding: 22px;
+  background: white;
+  border: 1px solid #e3eae7;
+  border-radius: 14px;
+}
+
+.stat-card span {
+  display: block;
+  color: #667b81;
+  font-size: 14px;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 32px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.panel > p {
+  color: #6b7c82;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.map-placeholder {
+  min-height: 250px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  margin-top: 18px;
+  border-radius: 12px;
+  background: #eaf2ed;
+  color: #517369;
+}
+
+.map-placeholder span {
+  font-size: 38px;
+}
+
+.empty-state {
+  padding: 20px 0;
+  color: #84938f;
+  font-size: 14px;
+}
+
+footer {
+  padding: 30px 0 10px;
+  text-align: center;
+  color: #778782;
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome {
+    padding: 26px;
+  }
+
+  .container {
+    padding: 22px 16px;
+  }
+}
+
+/* RippleMap AI interactive map */
+#map {
+  width: 100%;
+  height: 350px;
+  margin-top: 18px;
+  border-radius: 12px;
+  border: 1px solid #dce7e1;
+  z-index: 1;
+}
+
+.location-info {
+  padding: 10px 12px;
+  background: #f0f7f3;
+  border-radius: 8px;
+  color: #286451;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  #map {
+    height: 300px;
+  }
+}
+
+/* Report form */
+.report-panel {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.report-heading {
+  color: #172b36;
+  font-size: clamp(28px, 4vw, 38px);
+}
+
+#reportForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+#reportForm label {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#reportForm input[type="file"],
+#reportForm select,
+#reportForm textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d6e1dc;
+  border-radius: 9px;
+  background: #fff;
+  color: #172b36;
+  font: inherit;
+}
+
+#reportForm textarea {
+  resize: vertical;
+}
+
+.field-hint {
+  margin: 0;
+  color: #667b81;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#photoPreviewContainer {
+  margin-top: 12px;
+  padding: 14px;
+  background: #f0f7f3;
+  border-radius: 12px;
+}
+
+#photoPreviewContainer[hidden] {
+  display: none;
+}
+
+#photoPreview {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  background: #e2eae5;
+  border-radius: 8px;
+}
+
+#photoFileName {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  color: #425761;
+}
+
+.secondary-button {
+  padding: 10px 14px;
+  background: white;
+  border: 1px solid #cbd9d2;
+  border-radius: 8px;
+  color: #245a49;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#formMessage {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+/* Location picker on the report page */
+.location-section {
+  margin-top: 28px;
+}
+
+.location-section h2 {
+  font-size: 21px;
+}
+
+#reportMap {
+  width: 100%;
+  height: 320px;
+  margin-top: 16px;
+  border: 1px solid #d6e1dc;
+  border-radius: 12px;
+  z-index: 1;
+}
+
+#reportLocationStatus {
+  overflow-wrap: anywhere;
+}
+
+#getCurrentLocation {
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  #reportMap {
+    height: 280px;
+  }
+}
+.saved-reports-section {
+  margin-top: 32px;
+}
+
+.saved-reports-section h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.saved-reports-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.report-card {
+  overflow: hidden;
+  border: 1px solid #dce5e0;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.report-card img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  background: #f1f5f3;
+}
+
+.report-card-content {
+  padding: 16px;
+}
+
+.report-card-content h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.report-card-content p {
+  overflow-wrap: anywhere;
+}
+
+.report-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #e7f5eb;
+  color: #23653a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.report-meta {
+  color: #64736b;
+  font-size: 12px;
+}
+
+.report-empty {
+  padding: 24px;
+  border: 1px dashed #cbd8d0;
+  border-radius: 12px;
+  text-align: center;
+}
+
+
+
+.recurring-empty {
+  padding: 16px;
+  border: 1px dashed #cbd8d0;
+  border-radius: 12px;
+  color: #64736b;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.recurring-card {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid #e5c98c;
+  border-left: 4px solid #d69a24;
+  border-radius: 12px;
+  background: #fffaf0;
+  overflow-wrap: anywhere;
+}
+
+.recurring-card h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+.recurring-card p {
+  margin: 10px 0 0;
+  line-height: 1.5;
+}
+
+.recurring-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #ffedc2;
+  color: #805500;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.recurring-details {
+  color: #64736b;
+  font-size: 12px;
+}
+
+
+.admin-page {
+  padding-bottom: 40px;
+}
+
+.admin-welcome {
+  margin-bottom: 24px;
+}
+
+.admin-reports-panel {
+  margin-top: 24px;
+}
+
+#adminMessage {
+  margin: 16px 0;
+  color: #126b50;
+  overflow-wrap: anywhere;
+}
+
+.admin-report-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(200px, 1fr);
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid #dce5e0;
+}
+
+.admin-report-card h3 {
+  margin-top: 0;
+}
+
+.admin-report-photo {
+  width: 100%;
+  max-width: 320px;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.admin-report-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.admin-status-select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #cbd8d0;
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+}
+
+.admin-save-button {
+  border: 0;
+  cursor: pointer;
+  text-align: center;
+}
+
+@media (max-width: 650px) {
+  .admin-report-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.hotspot-summary {
+  margin-top: 24px;
+}
+
+.hotspot-total-card,
+.hotspot-summary-card {
+  padding: 16px;
+  margin-top: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.hotspot-total-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hotspot-total-card strong {
+  font-size: 1.8rem;
+}
+
+.hotspot-summary-card h4 {
+  margin: 0 0 10px;
+}
+
+.hotspot-summary-card p {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.hotspot-priority {
+  font-weight: 700;
+}
+
+.priority-high {
+  color: #b91c1c;
+}
+
+.priority-medium {
+  color: #b45309;
+}
+
+.report-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 12px;
+  margin: 20px 0 12px;
+}
+
+.report-filters input,
+.report-filters select,
+.report-filters button {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  background: #ffffff;
+  color: #1e293b;
+}
+
+.report-filters button {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.report-filters button:hover {
+  background: #f1f5f9;
+}
+
+#reportResultCount {
+  margin: 12px 0;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .report-filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.dashboard-refresh-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 20px;
+}
+
+#refreshDashboard {
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e293b;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#refreshDashboard:hover {
+  background: #f1f5f9;
+}
+
+#dashboardLastUpdated {
+  color: #64748b;
+  font-size: 0.875rem;
+}
+.admin-delete-button {
+  background: #b91c1c;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.admin-delete-button:hover {
+  background: #991b1b;
+}
+
+.admin-delete-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.report-delete-button {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 9px 14px;
+  border: 1px solid #dc2626;
+  border-radius: 8px;
+  background: #fff;
+  color: #dc2626;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.report-delete-button:hover {
+  background: #dc2626;
+  color: #fff;
+}
+
+.report-delete-button:focus-visible {
+  outline: 2px solid #dc2626;
+  outline-offset: 3px;
+}
+
+/* Phase 6.3.1 — Map usage guidance */
+.map-guide {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid #dbe3ea;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.map-guide h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.map-guide ul {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.map-guide li {
+  margin: 7px 0;
+  line-height: 1.5;
+}
+
+.map-guide-note {
+  margin: 12px 0 0;
+  font-size: 0.875rem;
+  color: #526174;
+  line-height: 1.5;
+}
+
+/* Phase 6.3.2 — Hotspot priority visibility */
+.hotspot-priority {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.priority-high {
+  color: #991b1b;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+}
+
+.priority-medium {
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+}
+
+.priority-low {
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+}
+
+
+/* ==========================================
+   Phase 6.3.3 — Responsive layout improvements
+   ========================================== */
+
+/* Keep page content from overflowing horizontally */
+html {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-wrap: anywhere;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Improve navigation spacing and touch targets */
+.topbar {
+  flex-wrap: wrap;
+}
+
+.topbar nav {
+  align-items: center;
+  row-gap: 12px;
+}
+
+.topbar nav a {
+  display: inline-block;
+  padding: 6px 0;
+}
+
+/* Prevent dashboard grid children from forcing overflow */
+.content-grid > *,
+.stats > *,
+.saved-reports-grid > * {
+  min-width: 0;
+}
+
+/* Responsive report cards */
+.saved-reports-grid {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 260px), 1fr)
+  );
+}
+
+/* Ensure maps fit their containers */
+#map,
+#reportMap {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Tablet and mobile */
+@media (max-width: 760px) {
+  .topbar {
+    padding: 16px 5%;
+    gap: 12px;
+  }
+
+  .topbar nav {
+    width: 100%;
+    gap: 16px;
+  }
+
+  .container {
+    padding: 20px 14px;
+  }
+
+  .welcome {
+    padding: 24px 20px;
+    border-radius: 14px;
+  }
+
+  .stats {
+    gap: 10px;
+  }
+
+  .stat-card,
+  .panel {
+    padding: 16px;
+  }
+
+  .saved-reports-section {
+    margin-top: 24px;
+  }
+
+  .report-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-refresh-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* Small mobile screens */
+@media (max-width: 420px) {
+  .brand {
+    font-size: 19px;
+  }
+
+  .topbar nav {
+    gap: 12px;
+  }
+
+  .topbar nav a {
+    font-size: 13px;
+  }
+
+  .welcome {
+    padding: 20px 16px;
+  }
+
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stat-card strong {
+    font-size: 28px;
+  }
+
+  .stat-card,
+  .panel {
+    padding: 14px;
+  }
+
+  #map {
+    height: 280px;
+  }
+
+  #reportMap {
+    height: 260px;
+  }
+
+  .hotspot-total-card {
+    flex-wrap: wrap;
+  }
+
+  .report-delete-button,
+  #refreshDashboard,
+  .report-filters button {
+    min-height: 42px;
+  }
+}
+
+
+/* Camera capture controls */
+.camera-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 8px 0;
+}
+.camera-panel {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #d6e1dc;
+  border-radius: 12px;
+  background: #f0f7f3;
+}
+.camera-panel[hidden] { display: none; }
+#cameraVideo {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  background: #101817;
+  border-radius: 8px;
+}
+@media (max-width: 600px) {
+  .camera-actions > button { flex: 1 1 100%; }
+}
+
+
+/* Secure administrator login */
+#adminLoginPanel {
+  max-width: 560px;
+  margin: 24px auto;
+}
+
+#adminLoginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+#adminLoginForm .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#adminLoginForm label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#adminLoginForm input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd8d0;
+  border-radius: 8px;
+  background: #fff;
+  color: #172b36;
+  font: inherit;
+}
+
+#adminLoginForm input:focus-visible {
+  outline: 2px solid #168b70;
+  outline-offset: 2px;
+}
+
+#adminLoginForm button,
+#adminLogoutButton {
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #126b57;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#adminLoginForm button:disabled,
+#adminLogoutButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#adminLoginMessage {
+  min-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+#adminDashboard[hidden],
+#adminLoginPanel[hidden] {
+  display: none !important;
+}
+
+#adminSignedInAs {
+  overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   Phase 13.2 — Map-first civic intelligence dashboard
+   Scope to dashboard-page; report and admin pages retain
+   their existing layout and styles.
+   ===================================================== */
+.dashboard-page {
+  --dashboard-ink: #17352f;
+  --dashboard-muted: #526861;
+  --dashboard-accent: #126b57;
+  --dashboard-accent-dark: #105c4d;
+  --dashboard-line: #dce8e2;
+  --dashboard-surface: #ffffff;
+  --dashboard-shadow: 0 3px 14px rgba(20, 65, 50, 0.045);
+  background: #f3f7f5;
+  color: var(--dashboard-ink);
+  line-height: 1.5;
+}
+
+.dashboard-page .topbar {
+  padding: 12px max(24px, calc((100% - 1480px) / 2 + 24px));
+  gap: 16px;
+}
+
+.dashboard-page .brand {
+  font-size: 21px;
+  letter-spacing: -0.4px;
+}
+
+.dashboard-page .topbar nav {
+  gap: 6px;
+}
+
+.dashboard-page .topbar nav a {
+  padding: 9px 14px;
+  border-radius: 8px;
+  min-height: 40px;
+  color: #415b53;
+  white-space: nowrap;
+}
+
+.dashboard-page .topbar nav a:hover {
+  background: #f0f6f3;
+  color: var(--dashboard-accent-dark);
+}
+
+.dashboard-page .topbar nav a[aria-current="page"] {
+  color: var(--dashboard-accent-dark);
+  background: #e4f3ec;
+  font-weight: 700;
+}
+
+.dashboard-page .dashboard-shell {
+  max-width: 1480px;
+  padding: 26px 24px 0;
+}
+
+.dashboard-page .welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 30px;
+  border-radius: 16px;
+  background: linear-gradient(110deg, #105c4d 0%, #127660 100%);
+}
+
+.dashboard-page .dashboard-welcome-copy {
+  min-width: 0;
+}
+
+.dashboard-page .welcome .eyebrow {
+  margin: 0 0 9px;
+  font-size: 11px;
+  letter-spacing: 1.7px;
+  color: #d7f2e7;
+}
+
+.dashboard-page .welcome h1 {
+  font-size: clamp(27px, 3.1vw, 42px);
+  line-height: 1.16;
+  letter-spacing: -0.9px;
+  margin: 0 0 9px;
+}
+
+.dashboard-page .dashboard-welcome-copy > p:not(.eyebrow) {
+  margin: 0;
+  max-width: 670px;
+  line-height: 1.6;
+  color: #e3f7ee;
+  font-size: 14px;
+}
+
+.dashboard-page .welcome > .primary-button {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 12px 17px;
+  border: 1px solid white;
+  border-radius: 10px;
+  color: #105c4d;
+  background: white;
+  font-size: 14px;
+  text-align: center;
+}
+
+.dashboard-page .welcome > .primary-button:hover {
+  background: #e5f5ed;
+  border-color: #e5f5ed;
+}
+
+.dashboard-page .stats {
+  gap: 15px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 18px 0 22px;
+}
+
+.dashboard-page .stat-card,
+.dashboard-page .panel {
+  border: 1px solid var(--dashboard-line);
+  border-radius: 13px;
+  background: var(--dashboard-surface);
+  box-shadow: var(--dashboard-shadow);
+}
+
+.dashboard-page .stat-card {
+  min-width: 0;
+  padding: 14px 18px 15px;
+  border-top: 3px solid var(--stat-accent, var(--dashboard-accent));
+}
+
+.dashboard-page .stat-card--total { --stat-accent: #126b57; }
+.dashboard-page .stat-card--recurring { --stat-accent: #a16207; }
+.dashboard-page .stat-card--investigating { --stat-accent: #1d4ed8; }
+.dashboard-page .stat-card--resolved { --stat-accent: #16803c; }
+
+.dashboard-page .stat-card span {
+  color: var(--dashboard-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dashboard-page .stat-card strong {
+  color: var(--stat-accent, var(--dashboard-ink));
+  margin-top: 5px;
+  font-size: 31px;
+  font-weight: 750;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-page .content-grid {
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.dashboard-page .panel {
+  padding: 21px;
+}
+
+.dashboard-page .dashboard-panel-heading h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.35px;
+}
+
+.dashboard-page .dashboard-panel-heading p {
+  margin: 5px 0 0;
+  color: var(--dashboard-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.dashboard-page #map {
+  height: clamp(340px, 36vw, 460px);
+  margin-top: 15px;
+  border: 1px solid #d7e4dd;
+  border-radius: 10px;
+  background: #eaf2ed;
+}
+
+.dashboard-page .dashboard-map-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px 17px;
+  padding: 13px 0 2px;
+  color: #465e56;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.dashboard-page .dashboard-map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dashboard-page .legend-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex: 0 0 11px;
+  background: var(--legend-color);
+}
+
+.dashboard-page .legend-reported { --legend-color: #2563eb; }
+.dashboard-page .legend-investigating { --legend-color: #d97706; }
+.dashboard-page .legend-resolved { --legend-color: #16803c; }
+.dashboard-page .legend-recurring { --legend-color: #ef4444; }
+.dashboard-page .legend-hotspot {
+  background: rgba(239, 68, 68, 0.16);
+  border: 2px solid #dc2626;
+}
+
+.dashboard-page .map-guide {
+  margin: 14px 0 0;
+  padding: 10px 13px;
+  background: #f5f9f7;
+  border: 1px solid #dce8e1;
+  border-radius: 9px;
+}
+
+.dashboard-page .map-guide summary {
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 13px;
+  color: #28483e;
+}
+
+.dashboard-page .map-guide ul {
+  margin: 10px 0 2px;
+  color: var(--dashboard-muted);
+  font-size: 13px;
+}
+
+.dashboard-page .map-guide-note {
+  margin: 9px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--dashboard-muted);
+}
+
+.dashboard-page .hotspot-summary {
+  margin-top: 22px;
+  border-top: 1px solid var(--dashboard-line);
+  padding-top: 17px;
+}
+
+.dashboard-page .hotspot-summary h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.dashboard-page .hotspot-total-card {
+  margin-top: 0;
+  background: #f0f7f3;
+  border: 1px solid #d9e9df;
+  border-radius: 10px;
+  padding: 11px 15px;
+  color: #30534a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dashboard-page .hotspot-total-card strong {
+  font-size: 27px;
+  color: var(--dashboard-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-page #hotspotSummaryList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.dashboard-page .hotspot-summary-card {
+  min-width: 0;
+  margin: 0;
+  padding: 13px;
+  border-radius: 10px;
+  border-color: var(--dashboard-line);
+  font-size: 13px;
+}
+
+.dashboard-page .hotspot-summary-card h4 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.dashboard-page .hotspot-priority {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.dashboard-page #recurringList {
+  max-height: 680px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  margin-top: 12px;
+  padding-right: 3px;
+}
+
+.dashboard-page .recurring-card {
+  margin: 0 0 12px;
+  padding: 14px;
+  border-color: #ead5a9;
+  border-left: 3px solid #d69a24;
+  background: #fffcf4;
+  border-radius: 10px;
+}
+
+.dashboard-page .recurring-card:last-child {
+  margin-bottom: 0;
+}
+
+.dashboard-page .recurring-card h3 {
+  font-size: 16px;
+  margin: 0 0 7px;
+}
+
+.dashboard-page .recurring-card p {
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.dashboard-page .recurring-card .recurring-details {
+  font-size: 12px;
+  color: #54665c;
+}
+
+.dashboard-page .recurring-badge {
+  color: #805000;
+  font-size: 11px;
+  background: #fdf0cb;
+}
+
+.dashboard-page .saved-reports-section {
+  margin-top: 22px;
+  padding: 21px;
+  background: #fff;
+  border: 1px solid var(--dashboard-line);
+  border-radius: 13px;
+  box-shadow: var(--dashboard-shadow);
+}
+
+.dashboard-page .dashboard-reports-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.dashboard-page .dashboard-reports-heading .dashboard-refresh-controls {
+  margin: 0;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.dashboard-page .report-filters {
+  grid-template-columns: minmax(180px, 1.65fr) minmax(126px, 1fr) minmax(126px, 1fr) minmax(140px, 1fr) auto;
+  gap: 10px;
+  margin: 18px 0 12px;
+}
+
+.dashboard-page .report-filters input,
+.dashboard-page .report-filters select,
+.dashboard-page .report-filters button,
+.dashboard-page #refreshDashboard,
+.dashboard-page #reportPagination button {
+  border: 1px solid #cdded5;
+  border-radius: 9px;
+  background: #fff;
+  color: #28463d;
+  font-size: 14px;
+  font-family: inherit;
+  min-height: 42px;
+}
+
+.dashboard-page #reportPagination button {
+  padding: 9px 15px;
+  font-weight: 650;
+  cursor: pointer;
+  min-width: 88px;
+}
+
+.dashboard-page #refreshDashboard:hover:not(:disabled),
+.dashboard-page #reportPagination button:hover:not(:disabled),
+.dashboard-page .report-filters button:hover {
+  background: #edf7f1;
+  border-color: #a7cdb8;
+}
+
+.dashboard-page #refreshDashboard:disabled,
+.dashboard-page #reportPagination button:disabled {
+  cursor: not-allowed;
+  color: #667c72;
+  border-color: #dce5df;
+  background: #f3f6f4;
+  opacity: 0.85;
+}
+
+.dashboard-page #reportResultCount {
+  font-size: 13px;
+  color: var(--dashboard-muted);
+}
+
+.dashboard-page #dashboardLastUpdated {
+  font-size: 12px;
+  color: var(--dashboard-muted);
+}
+
+.dashboard-page .saved-reports-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.dashboard-page .report-card {
+  border: 1px solid var(--dashboard-line);
+  border-radius: 11px;
+  background: #fbfdfb;
+}
+
+.dashboard-page .report-card-content {
+  padding: 15px;
+}
+
+.dashboard-page .report-card-content h3 {
+  font-size: 17px;
+  letter-spacing: -0.2px;
+}
+
+.dashboard-page .report-card-content > p:not(.report-meta) {
+  font-size: 14px;
+  color: #314a42;
+  line-height: 1.6;
+}
+
+.dashboard-page .report-meta {
+  margin: 9px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--dashboard-muted);
+}
+
+.dashboard-page .report-status {
+  /* Default also applies to older dashboard.js without data-status. */
+  background: #e9effb;
+  color: #234b88;
+  font-size: 12px;
+  padding: 4px 9px;
+  font-weight: 650;
+}
+
+.dashboard-page .report-status[data-status="Under Investigation"] {
+  background: #fff0cf;
+  color: #805000;
+}
+
+.dashboard-page .report-status[data-status="Resolved"] {
+  background: #e3f5e9;
+  color: #17643b;
+}
+
+.dashboard-page .report-empty,
+.dashboard-page .saved-reports-grid > .empty-state,
+.dashboard-page #hotspotSummaryList > .empty-state {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--dashboard-muted);
+}
+
+.dashboard-page .empty-state {
+  color: var(--dashboard-muted);
+  font-size: 14px;
+}
+
+.dashboard-page #reportPagination {
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  gap: 12px;
+  margin: 20px 0 0;
+}
+
+.dashboard-page #reportPagination[hidden] {
+  display: none !important;
+}
+
+.dashboard-page #reportPageStatus {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dashboard-muted);
+}
+
+.dashboard-page footer {
+  padding: 24px 0;
+  color: var(--dashboard-muted);
+  font-size: 12px;
+}
+
+.dashboard-page a:focus-visible,
+.dashboard-page button:focus-visible,
+.dashboard-page input:focus-visible,
+.dashboard-page select:focus-visible,
+.dashboard-page summary:focus-visible,
+.dashboard-page #recurringList:focus-visible {
+  outline: 2px solid #126b57;
+  outline-offset: 3px;
+}
+
+.dashboard-page .welcome a:focus-visible {
+  outline-color: #fff;
+}
+
+@media (max-width: 1080px) {
+  .dashboard-page .report-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-page #reportSearch {
+    grid-column: 1 / -1;
+  }
+
+  .dashboard-page .saved-reports-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-page #hotspotSummaryList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard-page .content-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-page #recurringList {
+    max-height: 480px;
+  }
+
+  .dashboard-page #hotspotSummaryList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-page .welcome {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard-page .topbar {
+    padding: 13px 16px;
+  }
+
+  .dashboard-page .topbar nav {
+    width: 100%;
+    gap: 4px;
+  }
+
+  .dashboard-page .topbar nav a {
+    padding: 9px 11px;
+  }
+
+  .dashboard-page .dashboard-shell {
+    padding: 17px 14px 0;
+  }
+
+  .dashboard-page .welcome {
+    padding: 20px;
+    border-radius: 13px;
+  }
+
+  .dashboard-page .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 15px 0 18px;
+  }
+
+  .dashboard-page .stat-card {
+    padding: 12px 13px;
+  }
+
+  .dashboard-page .stat-card strong {
+    font-size: 28px;
+  }
+
+  .dashboard-page .content-grid {
+    gap: 15px;
+  }
+
+  .dashboard-page .panel,
+  .dashboard-page .saved-reports-section {
+    padding: 15px;
+  }
+
+  .dashboard-page #map {
+    height: 330px;
+  }
+
+  .dashboard-page .dashboard-reports-heading .dashboard-refresh-controls {
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 520px) {
+  .dashboard-page .topbar nav a {
+    font-size: 13px;
+  }
+
+  .dashboard-page .welcome > .primary-button {
+    flex: 1 1 100%;
+  }
+
+  .dashboard-page .stat-card span {
+    font-size: 12px;
+  }
+
+  .dashboard-page .dashboard-panel-heading h2 {
+    font-size: 20px;
+  }
+
+  .dashboard-page #map {
+    height: 300px;
+  }
+
+  .dashboard-page .dashboard-map-legend {
+    font-size: 12px;
+    gap: 8px 13px;
+  }
+
+  .dashboard-page #hotspotSummaryList,
+  .dashboard-page .saved-reports-grid,
+  .dashboard-page .report-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-page #reportSearch {
+    grid-column: auto;
+  }
+
+  .dashboard-page #reportPagination {
+    gap: 8px;
+  }
+
+  .dashboard-page #reportPagination button {
+    min-width: 75px;
+    padding-inline: 9px;
+  }
+}
+
+/* =====================================================
+   Phase 13.3 — Citizen report form and place search
+   Scoped to report-page; dashboard and admin unchanged.
+   ===================================================== */
+.report-page {
+  --report-accent: #126b57;
+  --report-dark: #17352f;
+  --report-muted: #526861;
+  --report-line: #dce8e2;
+  background: #f3f7f5;
+  color: var(--report-dark);
+  line-height: 1.5;
+}
+
+.report-page .topbar {
+  padding: 12px max(24px, calc((100% - 1480px) / 2 + 24px));
+  gap: 16px;
+}
+
+.report-page .brand {
+  font-size: 21px;
+  letter-spacing: -0.4px;
+}
+
+.report-page .topbar nav {
+  gap: 6px;
+}
+
+.report-page .topbar nav a {
+  padding: 9px 14px;
+  border-radius: 8px;
+  min-height: 40px;
+  color: #415b53;
+  white-space: nowrap;
+}
+
+.report-page .topbar nav a:hover {
+  background: #f0f6f3;
+  color: #105c4d;
+}
+
+.report-page .topbar nav a[aria-current="page"] {
+  color: #105c4d;
+  background: #e4f3ec;
+  font-weight: 700;
+}
+
+.report-page .report-shell {
+  max-width: 1000px;
+  padding: 25px 24px 0;
+}
+
+.report-page .report-panel {
+  max-width: 880px;
+  padding: 0;
+  border: 1px solid var(--report-line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 3px 14px rgba(20, 65, 50, .045);
+}
+
+.report-page .report-intro {
+  padding: 25px 28px;
+  border-radius: 15px 15px 0 0;
+  color: #fff;
+  background: linear-gradient(110deg, #105c4d, #127660);
+}
+
+.report-page .report-intro .eyebrow {
+  color: #d7f2e7;
+  font-size: 11px;
+  letter-spacing: 1.7px;
+  margin: 0 0 9px;
+}
+
+.report-page .report-heading {
+  color: #fff;
+  margin: 0 0 6px;
+  font-size: clamp(27px, 4vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -.6px;
+}
+
+.report-page .report-intro > p:not(.eyebrow) {
+  margin: 0;
+  max-width: 630px;
+  color: #e3f7ee;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.report-page #reportForm {
+  margin: 0;
+  padding: 23px;
+  gap: 16px;
+}
+
+.report-page .report-form-section {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  margin: 0;
+  border: 1px solid var(--report-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.report-page .report-form-section h2 {
+  margin: 0 0 3px;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -.25px;
+}
+
+.report-page #reportForm label {
+  margin-top: 3px;
+  font-size: 14px;
+  color: var(--report-dark);
+}
+
+.report-page #reportForm select,
+.report-page #reportForm textarea,
+.report-page #reportForm input[type="file"],
+.report-page #locationSearchInput {
+  min-height: 44px;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #cdded5;
+  border-radius: 9px;
+  color: #17352f;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+}
+
+.report-page #reportForm textarea {
+  min-height: 115px;
+  line-height: 1.6;
+}
+
+.report-page #reportForm input[type="file"] {
+  background: #f8fbf9;
+  padding: 10px;
+}
+
+.report-page #reportForm input[type="file"]::file-selector-button {
+  padding: 8px 12px;
+  margin-right: 9px;
+  border-radius: 7px;
+  border: 1px solid #cdded5;
+  background: #fff;
+  color: #245a49;
+  font: inherit;
+  cursor: pointer;
+}
+
+.report-page .field-hint {
+  color: var(--report-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.report-page .secondary-button,
+.report-page #reportForm button.primary-button {
+  min-height: 42px;
+  border: 1px solid #cdded5;
+  border-radius: 9px;
+  background: #fff;
+  color: #245a49;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  padding: 10px 14px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.report-page .secondary-button:hover:not(:disabled) {
+  background: #edf7f1;
+  border-color: #a7cdb8;
+}
+
+.report-page #reportForm button.primary-button,
+.report-page #locationSearchButton {
+  background: #126b57;
+  color: #fff;
+  border-color: #126b57;
+}
+
+.report-page #reportForm button.primary-button:hover:not(:disabled),
+.report-page #locationSearchButton:hover:not(:disabled) {
+  background: #105c4d;
+  border-color: #105c4d;
+}
+
+.report-page #reportForm button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.report-page #reportForm .camera-actions {
+  margin: 0;
+  gap: 9px;
+}
+
+.report-page .ai-classification-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid #dce8e2;
+  border-radius: 10px;
+  background: #f4f9f6;
+}
+
+.report-page #descriptionAiSection .camera-actions,
+.report-page #photoAiSection > button {
+  align-self: flex-start;
+}
+
+.report-page #aiSuggestionPanel {
+  padding: 12px;
+  border: 1px solid #b9dcca;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.report-page #aiSuggestionPanel p {
+  margin: 0 0 7px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.report-page #aiSuggestionPanel .camera-actions {
+  margin: 9px 0 0;
+}
+
+.report-page #reportForm .photo-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.report-page #aiPhotoConsent {
+  flex: 0 0 18px;
+  height: 18px;
+  width: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--report-accent);
+}
+
+.report-page .location-search {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--report-line);
+  border-radius: 10px;
+  padding: 13px;
+  background: #f8fbf9;
+}
+
+.report-page #reportForm .location-search label {
+  margin: 0;
+}
+
+.report-page .location-search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.report-page #locationSearchButton {
+  min-width: 86px;
+  white-space: nowrap;
+}
+
+.report-page #locationSearchStatus:empty {
+  display: none;
+}
+
+.report-page #locationSearchResults {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid #cdded5;
+  border-radius: 9px;
+  background: #fff;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.report-page #locationSearchResults li + li {
+  border-top: 1px solid var(--report-line);
+}
+
+.report-page .location-result-button {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 12px;
+  min-height: 44px;
+  text-align: left;
+  color: var(--report-dark);
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.report-page .location-result-button:hover,
+.report-page .location-result-button:focus-visible {
+  background: #edf7f1;
+}
+
+.report-page .location-search-attribution {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--report-muted);
+}
+
+.report-page .location-search-attribution a {
+  color: #145d4b;
+}
+
+.report-page .report-location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.report-page #getCurrentLocation {
+  margin: 0;
+}
+
+.report-page #reportMap {
+  margin: 0;
+  height: 360px;
+  border: 1px solid #cdded5;
+  border-radius: 10px;
+  background: #eaf2ed;
+}
+
+.report-page #reportLocationStatus {
+  margin: 0;
+  color: #245a49;
+  background: #edf6f0;
+  border: 1px solid #d8e9df;
+}
+
+.report-page #cameraPanel,
+.report-page #photoPreviewContainer {
+  margin: 0;
+}
+
+.report-page #cameraPanel .camera-actions {
+  margin-top: 10px;
+}
+
+/* Protect conditional visibility against the new flex/grid layouts. */
+.report-page #photoAiSection[hidden],
+.report-page #aiSuggestionPanel[hidden],
+.report-page #cameraPanel[hidden],
+.report-page #photoPreviewContainer[hidden],
+.report-page #locationSearchResults[hidden] {
+  display: none !important;
+}
+
+.report-page .report-submit-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.report-page .report-verification {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.report-page .report-submit-section > .primary-button {
+  align-self: stretch;
+  font-size: 16px;
+  margin: 0;
+  min-height: 48px;
+}
+
+.report-page #formMessage {
+  margin: 0;
+  font-size: 14px;
+}
+
+.report-page #formMessage:empty {
+  display: none;
+}
+
+.report-page a:focus-visible,
+.report-page button:focus-visible,
+.report-page input:focus-visible,
+.report-page select:focus-visible,
+.report-page textarea:focus-visible,
+.report-page #reportMap:focus-visible {
+  outline: 2px solid #126b57;
+  outline-offset: 3px;
+}
+
+.report-page footer {
+  padding: 24px 0;
+  font-size: 12px;
+  color: var(--report-muted);
+}
+
+@media (max-width: 760px) {
+  .report-page .topbar {
+    padding: 13px 16px;
+  }
+
+  .report-page .topbar nav {
+    width: 100%;
+    gap: 4px;
+  }
+
+  .report-page .topbar nav a {
+    padding: 9px 11px;
+  }
+
+  .report-page .report-shell {
+    padding: 17px 14px 0;
+  }
+
+  .report-page .report-intro {
+    padding: 20px;
+  }
+
+  .report-page #reportForm {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .report-page .report-form-section {
+    padding: 14px;
+  }
+
+  .report-page #reportMap {
+    height: 320px;
+  }
+}
+
+@media (max-width: 480px) {
+  .report-page .topbar nav a {
+    font-size: 13px;
+  }
+
+  .report-page .report-shell {
+    padding-inline: 9px;
+  }
+
+  .report-page #reportForm {
+    padding: 10px;
+  }
+
+  .report-page .report-form-section {
+    padding: 12px;
+  }
+
+  .report-page .location-search {
+    padding: 10px;
+  }
+
+  .report-page .location-search-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-page #locationSearchButton,
+  .report-page #getCurrentLocation,
+  .report-page #descriptionAiSection .camera-actions,
+  .report-page #photoAiSection > button {
+    align-self: stretch;
+    width: 100%;
+  }
+
+  .report-page #reportMap {
+    height: 290px;
+  }
+}

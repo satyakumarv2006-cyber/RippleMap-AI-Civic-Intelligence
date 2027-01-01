@@ -1,0 +1,400 @@
+/* Phase 13.4 — Admin portal only. Load after css/style.css. */
+.admin-ui-page {
+  --admin-accent: #126b57;
+  --admin-dark: #17352f;
+  --admin-muted: #526861;
+  --admin-line: #dce8e2;
+  --admin-surface: #f3f7f5;
+  background: var(--admin-surface);
+  color: var(--admin-dark);
+  line-height: 1.5;
+}
+.admin-ui-page .topbar {
+  padding: 12px max(24px, calc((100% - 1480px) / 2 + 24px));
+  gap: 16px;
+}
+.admin-ui-page .brand {
+  font-size: 21px;
+  letter-spacing: -0.4px;
+}
+.admin-ui-page .topbar nav { gap: 6px; }
+.admin-ui-page .topbar nav a {
+  padding: 9px 14px;
+  min-height: 40px;
+  border-radius: 8px;
+  white-space: nowrap;
+  color: #415b53;
+  text-decoration: none;
+}
+.admin-ui-page .topbar nav a:hover { background: #f0f6f3; color: #105c4d; }
+.admin-ui-page .topbar nav a[aria-current="page"] {
+  background: #e4f3ec;
+  color: #105c4d;
+  font-weight: 700;
+}
+.admin-ui-page .admin-page {
+  max-width: 1480px;
+  padding: 25px 24px 0;
+}
+.admin-ui-page .admin-welcome {
+  background: linear-gradient(110deg, #105c4d, #127660);
+  border-radius: 16px;
+  padding: 23px 28px;
+  margin-bottom: 16px;
+}
+.admin-ui-page .admin-welcome .eyebrow {
+  margin: 0 0 7px;
+  color: #d7f2e7;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+}
+.admin-ui-page .admin-welcome h1 {
+  margin: 0 0 6px;
+  font-size: clamp(25px, 3.6vw, 36px);
+  letter-spacing: -0.65px;
+  line-height: 1.2;
+  color: #fff;
+}
+.admin-ui-page .admin-welcome p:not(.eyebrow) {
+  color: #e3f5ed;
+  margin: 0;
+  font-size: 14px;
+}
+.admin-ui-page .panel,
+.admin-ui-page .stat-card {
+  border: 1px solid var(--admin-line);
+  border-radius: 13px;
+  box-shadow: 0 2px 8px rgba(20, 65, 50, .035);
+}
+.admin-ui-page #adminLoginPanel {
+  max-width: 480px;
+  margin: 26px auto;
+  padding: 28px;
+}
+.admin-ui-page .admin-login-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #e4f3ec;
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+.admin-ui-page #adminLoginPanel h2 {
+  margin: 0 0 5px;
+  font-size: 22px;
+}
+.admin-ui-page #adminLoginPanel > p {
+  color: var(--admin-muted);
+  margin: 0;
+}
+.admin-ui-page #adminLoginForm { gap: 16px; }
+.admin-ui-page #adminLoginForm input {
+  min-height: 46px;
+  padding: 11px 12px;
+  border: 1px solid #cbd8d0;
+  border-radius: 8px;
+}
+.admin-ui-page #adminLoginForm button,
+.admin-ui-page .admin-save-button {
+  background: var(--admin-accent);
+  color: white;
+  border: 1px solid var(--admin-accent);
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.admin-ui-page #adminLoginForm button:hover:not(:disabled),
+.admin-ui-page .admin-save-button:hover:not(:disabled) { background: #0e5848; }
+.admin-ui-page #adminLoginMessage {
+  margin: 14px 0 0;
+  min-height: 0;
+  overflow-wrap: anywhere;
+}
+.admin-ui-page #adminLoginMessage:empty { display: none; }
+.admin-ui-page #adminLoginPanel[hidden],
+.admin-ui-page #adminDashboard[hidden] { display: none !important; }
+.admin-ui-page .admin-session {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 18px;
+}
+.admin-ui-page .admin-session-info {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.admin-ui-page .admin-session-info > div { min-width: 0; }
+.admin-ui-page .admin-session-indicator {
+  flex: 0 0 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #16804b;
+  box-shadow: 0 0 0 4px #e4f3ec;
+}
+.admin-ui-page .admin-session-info strong { font-size: 14px; }
+.admin-ui-page #adminSignedInAs {
+  color: var(--admin-muted);
+  margin: 2px 0 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.admin-ui-page #adminLogoutButton {
+  border: 1px solid #c7dacf;
+  background: #fff;
+  color: #105c4d;
+  padding: 9px 15px;
+  min-height: 42px;
+  font-size: 13px;
+  flex: 0 0 auto;
+}
+.admin-ui-page #adminLogoutButton:hover:not(:disabled) { background: #edf6f1; }
+.admin-ui-page .stats {
+  margin: 16px 0 20px;
+  gap: 14px;
+}
+.admin-ui-page .stat-card {
+  padding: 15px 18px;
+  border-top: 3px solid var(--stat-accent);
+}
+.admin-ui-page .admin-stat-total { --stat-accent: #126b57; }
+.admin-ui-page .admin-stat-reported { --stat-accent: #245bbc; }
+.admin-ui-page .admin-stat-investigating { --stat-accent: #976100; }
+.admin-ui-page .admin-stat-resolved { --stat-accent: #178149; }
+.admin-ui-page .stat-card span {
+  color: var(--admin-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.admin-ui-page .stat-card strong {
+  color: var(--stat-accent);
+  font-size: clamp(25px, 3vw, 31px);
+  line-height: 1.25;
+  margin-top: 7px;
+}
+.admin-ui-page .admin-reports-panel {
+  margin: 0;
+  padding: 20px;
+  background: #fff;
+}
+.admin-ui-page .admin-reports-header h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+.admin-ui-page .admin-reports-header p {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 14px;
+}
+.admin-ui-page #adminMessage {
+  margin: 14px 0;
+  padding: 10px 13px;
+  background: #f0f6f3;
+  border: 1px solid #dce8e2;
+  border-radius: 8px;
+  color: #345d4e;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.admin-ui-page #adminMessage:empty { display: none; }
+.admin-ui-page #adminReports {
+  display: grid;
+  gap: 12px;
+}
+.admin-ui-page #adminReports > .empty-state {
+  margin: 0;
+  padding: 20px;
+  color: var(--admin-muted);
+  border: 1px dashed var(--admin-line);
+  border-radius: 10px;
+}
+.admin-ui-page .admin-report-card {
+  display: grid;
+  grid-template-columns: minmax(160px, .8fr) minmax(0, 1.65fr) minmax(180px, .83fr);
+  align-items: start;
+  gap: 18px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--admin-line);
+  border-radius: 11px;
+}
+.admin-ui-page .admin-report-photo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 165px;
+  aspect-ratio: 4 / 3;
+  padding: 6px;
+  background: #f1f5f3;
+  color: var(--admin-muted);
+  text-align: center;
+  font-size: 13px;
+  border-radius: 8px;
+  border: 1px solid var(--admin-line);
+}
+.admin-ui-page .admin-report-photo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: 5px;
+  margin: 0;
+}
+.admin-ui-page .admin-report-details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.admin-ui-page .admin-report-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 10px;
+  margin: 0 0 10px;
+}
+.admin-ui-page .admin-report-card h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--admin-dark);
+}
+.admin-ui-page .admin-report-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  padding: 3px 9px;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+}
+.admin-ui-page .admin-report-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+  flex: 0 0 6px;
+}
+.admin-ui-page .admin-report-status[data-status="Reported"] {
+  color: #1d4c9c; background: #eff6ff; border-color: #c8dcff;
+}
+.admin-ui-page .admin-report-status[data-status="Under Investigation"] {
+  color: #805000; background: #fff7df; border-color: #ecd9a3;
+}
+.admin-ui-page .admin-report-status[data-status="Resolved"] {
+  color: #156438; background: #eaf7ee; border-color: #c4e5cd;
+}
+.admin-ui-page .admin-report-description {
+  font-size: 14px;
+  color: #334b43;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  margin: 0 0 12px;
+}
+.admin-ui-page .admin-report-details .report-meta {
+  margin: 4px 0;
+  color: var(--admin-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.admin-ui-page .admin-report-controls {
+  gap: 9px;
+  border-left: 1px solid var(--admin-line);
+  padding-left: 16px;
+  min-width: 0;
+}
+.admin-ui-page .admin-report-controls label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--admin-dark);
+  margin: 0;
+}
+.admin-ui-page .admin-status-select {
+  min-height: 44px;
+  width: 100%;
+  padding: 9px 10px;
+  color: var(--admin-dark);
+  font-size: 13px;
+}
+.admin-ui-page .admin-delete-button {
+  background: #fff;
+  color: #a51d1d;
+  border: 1px solid #e8b7b7;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 12px;
+  min-height: 44px;
+  border-radius: 8px;
+}
+.admin-ui-page .admin-delete-button:hover:not(:disabled) {
+  background: #fff0f0;
+  color: #991b1b;
+}
+.admin-ui-page button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+.admin-ui-page a:focus-visible,
+.admin-ui-page button:focus-visible,
+.admin-ui-page input:focus-visible,
+.admin-ui-page select:focus-visible {
+  outline: 2px solid #126b57;
+  outline-offset: 3px;
+}
+.admin-ui-page footer {
+  color: var(--admin-muted);
+  font-size: 12px;
+  padding: 24px 0;
+}
+@media (max-width: 900px) {
+  .admin-ui-page .admin-report-card {
+    grid-template-columns: minmax(150px, .7fr) minmax(0, 1.3fr);
+  }
+  .admin-ui-page .admin-report-controls {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    border-left: 0;
+    border-top: 1px solid var(--admin-line);
+    padding: 12px 0 0;
+  }
+  .admin-ui-page .admin-report-controls label { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .admin-ui-page .topbar { padding: 13px 16px; }
+  .admin-ui-page .topbar nav { width: 100%; gap: 4px; }
+  .admin-ui-page .topbar nav a { padding: 9px 11px; }
+  .admin-ui-page .admin-page { padding: 16px 14px 0; }
+  .admin-ui-page .admin-welcome { padding: 20px; }
+  .admin-ui-page .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .admin-ui-page .stat-card { padding: 12px 14px; }
+  .admin-ui-page .admin-reports-panel { padding: 14px; }
+}
+@media (max-width: 540px) {
+  .admin-ui-page .admin-session { flex-wrap: wrap; padding: 12px; }
+  .admin-ui-page .admin-session-info { flex: 1 1 100%; }
+  .admin-ui-page .admin-report-card { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .admin-ui-page .admin-report-photo-container { aspect-ratio: 16 / 10; min-height: 135px; }
+  .admin-ui-page .admin-report-controls { display: flex; align-items: stretch; }
+  .admin-ui-page .admin-report-controls label { margin: 0; }
+  .admin-ui-page #adminLoginPanel { padding: 20px; }
+  .admin-ui-page .topbar nav a { font-size: 13px; }
+  .admin-ui-page .admin-reports-panel { padding: 12px; }
+}

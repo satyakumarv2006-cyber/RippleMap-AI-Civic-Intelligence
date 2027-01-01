@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report an Issue | RippleMap AI</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body class="report-page">
+  <header class="topbar">
+    <a class="brand" href="index.html">🌍 RippleMap AI</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="report.html" aria-current="page">Report Issue</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container report-shell">
+    <section class="panel report-panel" aria-labelledby="reportHeading">
+      <header class="report-intro">
+        <p class="eyebrow">CITIZEN REPORTING</p>
+        <h1 class="report-heading" id="reportHeading">Report a Public Issue</h1>
+        <p>Describe the issue, pinpoint its location and share a photo to help your community.</p>
+      </header>
+
+      <form id="reportForm">
+        <section class="report-form-section" aria-labelledby="issueDetailsHeading">
+          <h2 id="issueDetailsHeading">Issue details</h2>
+          <label for="issueCategory">Issue category</label>
+        <select id="issueCategory" name="category" required>
+          <option value="">Choose a category</option>
+          <option value="Pothole">Pothole / Road damage</option>
+          <option value="Garbage">Garbage accumulation</option>
+          <option value="Water leakage">Water leakage</option>
+          <option value="Broken streetlight">Broken streetlight</option>
+          <option value="Other">Other public issue</option>
+        </select>
+
+        <label for="issueDescription">Description</label>
+        <textarea
+          id="issueDescription"
+          name="description"
+          rows="4"
+          maxlength="2000"
+          placeholder="Describe the problem and its location..."
+          required
+        ></textarea>
+
+        <div id="descriptionAiSection" class="ai-classification-section">
+          <p class="field-hint">
+            Optional: Get a category suggestion from Gemini. Avoid including
+            private or identifying information in the description.
+          </p>
+          <div class="camera-actions">
+            <button type="button" id="classifyComplaintButton"
+              class="secondary-button" aria-describedby="aiClassificationMessage"
+            >Suggest from Description</button>
+          </div>
+          <p id="aiClassificationMessage" class="field-hint" role="status" aria-live="polite">
+            AI suggestions are optional. You can submit using your own category.
+          </p>
+          <div id="descriptionAiResult">
+            <div id="aiSuggestionPanel" hidden>
+              <p><strong>AI category suggestion</strong></p>
+              <p id="aiSuggestionDetails" aria-live="polite"></p>
+              <div class="camera-actions">
+                <button
+                  type="button"
+                  id="applyAiSuggestion"
+                  class="secondary-button"
+                >Use AI Suggestion</button>
+                <button
+                  type="button"
+                  id="keepManualCategory"
+                  class="secondary-button"
+                >Keep My Category</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        </section>
+
+        <section class="location-section report-form-section" aria-labelledby="issueLocationHeading">
+          <h2 id="issueLocationHeading">Issue location</h2>
+          <p class="field-hint">
+            Search for an area, use GPS, or click the map to pinpoint the exact issue.
+          </p>
+
+          <div class="location-search">
+            <label for="locationSearchInput">Find a place in India</label>
+            <div class="location-search-row">
+              <input type="search" id="locationSearchInput"
+                placeholder="e.g. Ibrahimpatnam, Andhra Pradesh"
+                maxlength="120" autocomplete="off"
+                aria-describedby="locationSearchHint locationSearchStatus">
+              <button type="button" id="locationSearchButton" class="secondary-button">
+                Search
+              </button>
+            </div>
+            <p class="field-hint" id="locationSearchHint">
+              Search public place names only. The query is sent to Geoapify.
+              Choosing a result clears any previous issue pin.
+            </p>
+            <p id="locationSearchStatus" class="field-hint" role="status" aria-live="polite"></p>
+            <ul id="locationSearchResults" aria-label="Matching places" hidden></ul>
+            <p class="location-search-attribution">
+              Place search by <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer">Geoapify</a>
+              · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>
+            </p>
+          </div>
+
+          <div class="report-location-actions">
+            <button type="button" id="getCurrentLocation" class="secondary-button">
+              📍 Use My Current Location
+            </button>
+          </div>
+
+          <div id="reportMap" aria-label="Select the exact issue location on the map" tabindex="0"></div>
+
+          <p id="reportLocationStatus" class="location-info" aria-live="polite">
+            No location selected yet.
+          </p>
+
+          <input type="hidden" id="latitude" name="latitude">
+          <input type="hidden" id="longitude" name="longitude">
+        </section>
+
+        <section class="report-form-section" aria-labelledby="issuePhotoHeading">
+          <h2 id="issuePhotoHeading">Issue photo</h2>
+          <label for="issuePhoto" class="report-file-label">Select a photo</label>
+        <p class="field-hint">
+          Take a photo using your device camera or choose an existing image.
+        </p>
+
+        <div class="camera-actions">
+          <button type="button" id="openCameraButton" class="secondary-button">📷 Open Camera</button>
+          <button type="button" id="choosePhotoButton" class="secondary-button">🖼️ Choose Existing Photo</button>
+        </div>
+        <input
+          type="file"
+          id="issuePhoto"
+          name="photo"
+          accept="image/*"
+          capture="environment"
+          required
+        >
+        <p class="field-hint">On mobile, the browser may offer the rear camera. On laptops, Open Camera uses your webcam after you grant permission. Camera access requires HTTPS or localhost.</p>
+
+        <div id="cameraPanel" class="camera-panel" hidden>
+          <video id="cameraVideo" autoplay playsinline muted aria-label="Live camera preview"></video>
+          <div class="camera-actions">
+            <button type="button" id="capturePhotoButton" class="primary-button">Capture Photo</button>
+            <button type="button" id="closeCameraButton" class="secondary-button">Close Camera</button>
+          </div>
+        </div>
+
+        <div id="photoPreviewContainer" hidden>
+          <img id="photoPreview" alt="Preview of selected public issue">
+          <p id="photoFileName"></p>
+          <button type="button" id="removePhoto" class="secondary-button">
+            Remove photo
+          </button>
+        </div>
+
+        <p id="photoMessage" class="field-hint" aria-live="polite">
+          No photo selected.
+        </p>
+
+        <div id="photoAiSection" class="ai-classification-section" hidden>
+          <p class="field-hint">
+            Optional: Analyze the description and selected photo together with Gemini.
+            Avoid photos showing faces, license plates or private information.
+          </p>
+
+          <label for="aiPhotoConsent" class="photo-consent">
+            <input type="checkbox" id="aiPhotoConsent" disabled>
+            <span>I agree to send this photo to Google Gemini for AI analysis.</span>
+          </label>
+
+          <button type="button" id="classifyWithPhotoButton"
+            class="secondary-button" aria-describedby="aiPhotoClassificationMessage"
+            disabled
+          >Analyze Description + Photo</button>
+
+          <p id="aiPhotoClassificationMessage" class="field-hint" role="status" aria-live="polite">
+            Photo analysis is optional. Give consent to enable it.
+          </p>
+          <div id="photoAiResult"></div>
+        </div>
+
+        </section>
+
+        <div class="report-submit-section">
+          <div class="report-verification">
+            <!-- Cloudflare Turnstile CAPTCHA -->
+            <div
+              class="cf-turnstile"
+              data-sitekey="0x4AAAAAAF88WTcFL4SRbzI2"
+              data-theme="light">
+            </div>
+          </div>
+          <button type="submit" class="primary-button">Submit Report</button>
+          <p id="formMessage" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <footer>RippleMap AI · Civic Intelligence Prototype</footer>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+    async
+    defer>
+  </script>
+  <script src="js/map.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/ai-classifier.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/recurrence.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/location-search.js"></script>
+</body>
+</html>

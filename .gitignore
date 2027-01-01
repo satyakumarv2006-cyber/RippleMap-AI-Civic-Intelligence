@@ -1,0 +1,13 @@
+.env
+.env.*
+node_modules/
+supabase/.temp/
+*.log
+*.pem
+*.key
+.vscode/
+/Success. No rows returned
+/migrate-reports.html
+.npmrc
+/issue-details.html
+/js/sample-data.js
